@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170e25">
+  <meta name="description" content="A little violet universe of memories, letters, and surprises, made for a special friend.">
+  <title>For Her — A Friendship Keepsake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="For Her, home"><span class="brand-mark">✦</span><span>For Her<small>THE KEEPSAKE</small></span></a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#memories">Memories</a>
+      <button class="nav-letter" data-letter>Letter</button>
+      <a href="#surprises">Surprises</a>
+    </nav>
+    <button class="sound" id="sound" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">Sound off</span></button>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-star">✦</span> A FRIENDSHIP KEEPSAKE</div>
+        <h1>A little universe<br><em>for you.</em></h1>
+        <p class="intro">A place for your beautiful moments, your wonderful heart, and all the little things that make you so special.</p>
+        <div class="hero-actions">
+          <button class="primary" data-letter><span aria-hidden="true">♡</span> Open your letter</button>
+          <a class="secondary" href="#memories"><span aria-hidden="true">▧</span> Explore memories</a>
+        </div>
+        <div class="dedication"><span class="line"></span> MADE WITH LOVE, JUST FOR YOU</div>
+      </div>
+      <div class="hero-art" aria-label="A featured memory">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <span class="spark spark-a" aria-hidden="true">✦</span><span class="spark spark-b" aria-hidden="true">✧</span>
+        <span class="spark spark-c" aria-hidden="true">✦</span><span class="spark spark-d" aria-hidden="true">✧</span>
+        <div class="portrait-outline">
+          <button class="portrait" id="featured" aria-label="Play featured memory">
+            <img src="media/memory-1.jpg" alt="Featured portrait from the memory collection">
+            <span class="portrait-shade"></span>
+            <span class="play featured-play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <div class="art-tag"><span aria-hidden="true">✦</span> A favorite moment</div>
+        <span class="floating-heart" aria-hidden="true">♡</span>
+      </div>
+    </section>
+    <section class="memories content-section" id="memories">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="tiny-star">✦</span> THE COLLECTION</div><h2>Memory gallery</h2></div>
+        <p>Little moments, kept forever.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="surprises content-section" id="surprises">
+      <div class="surprise-panel">
+        <div><div class="eyebrow"><span class="tiny-star">✦</span> A LITTLE SURPRISE</div><h2>A reminder for you</h2><p>Some days need a little extra kindness.</p></div>
+        <div class="surprise-message" id="compliment" aria-live="polite">You bring a little more light into the world. ♡</div>
+        <button class="primary" id="surprise-button">Reveal another</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>✦</span> Made for a truly special friend <span>✦</span></footer>
+  <dialog id="letter-dialog" class="letter-dialog">
+    <button class="close" aria-label="Close letter">×</button>
+    <div class="letter-star">✦</div><div class="eyebrow">A LETTER FOR YOU</div>
+    <h2>Dear my wonderful friend,</h2>
+    <div class="letter-body">
+      <p>I wanted to make you something that could hold a little of the happiness you bring into the world. So here it is, a tiny universe made just for you.</p>
+      <p>Thank you for being exactly who you are. Your smile, your presence, and the way you make ordinary moments feel special are things worth celebrating.</p>
+      <p>Whenever you need a reminder, come back here. You are appreciated, you are remarkable, and you deserve so much happiness.</p>
+      <p class="signature">With so much love,<br>Your friend ♡</p>
+    </div>
+    <button class="primary" id="celebrate">Send a little love</button>
+  </dialog>
+  <dialog id="video-dialog" class="video-dialog">
+    <button class="close" aria-label="Close video">×</button>
+    <h2 id="video-title">Memory</h2>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="video-nav"><button id="previous">Previous</button><button id="next">Next memory</button></div>
+  </dialog>
+  <div id="confetti" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
