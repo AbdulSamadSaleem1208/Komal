@@ -33,6 +33,27 @@ document.querySelector('#previous').addEventListener('click', () => loadVideo(cu
 document.querySelector('#next').addEventListener('click', () => loadVideo(current + 1));
 videoDialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
 document.querySelectorAll('[data-letter]').forEach(button => button.addEventListener('click', () => letter.showModal()));
+const letterScroll = document.querySelector('.letter-scroll');
+const progress = document.querySelector('#reading-progress');
+function updateReadingProgress() {
+  const range = letterScroll.scrollHeight - letterScroll.clientHeight;
+  progress.style.width = (range > 0 ? Math.min(100, letterScroll.scrollTop / range * 100) : 100) + '%';
+}
+letterScroll.addEventListener('scroll', updateReadingProgress, {passive:true});
+letter.addEventListener('close', () => { letterScroll.scrollTop = 0; progress.style.width = '0%'; });
+document.querySelectorAll('[data-letter]').forEach(button => button.addEventListener('click', updateReadingProgress));
+const careDialog = document.querySelector('#care-dialog');
+document.querySelector('#care-button').addEventListener('click', () => careDialog.showModal());
+document.querySelector('#care-love').addEventListener('click', celebrate);
+const art = document.querySelector('.hero-art');
+for (let i = 0; i < 15; i++) {
+  const mote = document.createElement('span');
+  mote.className = 'mote';
+  mote.setAttribute('aria-hidden', 'true');
+  mote.textContent = ['✦','✧','·','♡'][i % 4];
+  mote.style.cssText = 'left:' + (4 + (i * 37 % 92)) + '%;top:' + (5 + (i * 23 % 88)) + '%;font-size:' + (10 + i % 4 * 3) + 'px;--duration:' + (4 + i % 5) + 's;--delay:-' + (i * .47) + 's;z-index:-1';
+  art.append(mote);
+}
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {

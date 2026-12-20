@@ -7,6 +7,7 @@
   <meta name="description" content="A little violet universe of memories, letters, and surprises, made for a special friend.">
   <title>For Her — A Friendship Keepsake</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -25,7 +26,7 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="tiny-star">✦</span> A FRIENDSHIP KEEPSAKE</div>
         <h1>A little universe<br><em>for you.</em></h1>
-        <p class="intro">A place for your beautiful moments, your wonderful heart, and all the little things that make you so special.</p>
+        <p class="intro">You’re already my favourite person. This little universe is a reminder of how much you mean to me.</p>
         <div class="hero-actions">
           <button class="primary" data-letter><span aria-hidden="true">♡</span> Open your letter</button>
           <a class="secondary" href="#memories"><span aria-hidden="true">▧</span> Explore memories</a>
@@ -55,6 +56,11 @@
       <div class="gallery" id="gallery"></div>
     </section>
     <section class="surprises content-section" id="surprises">
+      <div class="care-card">
+        <div class="care-icon" aria-hidden="true">♡</div>
+        <div><div class="eyebrow"><span class="tiny-star">✦</span> ALWAYS HERE</div><h2>For the days you feel down</h2><p>A little note from Samad, whenever you need one.</p></div>
+        <button class="primary" id="care-button">Open the comfort note</button>
+      </div>
       <div class="surprise-panel">
         <div><div class="eyebrow"><span class="tiny-star">✦</span> A LITTLE SURPRISE</div><h2>A reminder for you</h2><p>Some days need a little extra kindness.</p></div>
         <div class="surprise-message" id="compliment" aria-live="polite">You bring a little more light into the world. ♡</div>
@@ -63,17 +69,31 @@
     </section>
   </main>
   <footer><span>✦</span> Made for a truly special friend <span>✦</span></footer>
-  <dialog id="letter-dialog" class="letter-dialog">
+  <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title">
     <button class="close" aria-label="Close letter">×</button>
     <div class="letter-star">✦</div><div class="eyebrow">A LETTER FOR YOU</div>
-    <h2>Dear my wonderful friend,</h2>
-    <div class="letter-body">
-      <p>I wanted to make you something that could hold a little of the happiness you bring into the world. So here it is, a tiny universe made just for you.</p>
-      <p>Thank you for being exactly who you are. Your smile, your presence, and the way you make ordinary moments feel special are things worth celebrating.</p>
-      <p>Whenever you need a reminder, come back here. You are appreciated, you are remarkable, and you deserve so much happiness.</p>
-      <p class="signature">With so much love,<br>Your friend ♡</p>
+    <h2 id="letter-title">Dear my favourite person,</h2>
+    <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+    <div class="letter-body letter-scroll" tabindex="0" aria-label="Letter text">
+      <p>I wanted to write you a letter big enough to hold everything I sometimes forget to say. So I made this little purple universe for you, filled with your moments, a few stars, and all the words I hope you’ll keep close.</p>
+      <p>You are already my favourite person. There is something about your presence that makes even an ordinary day feel a little brighter. I hope you know how special you are to me, just as you are.</p>
+      <p>I know you don’t talk a lot sometimes. You never have to find the perfect words for me to care about you. Even in the quiet moments, you are important to me. I’m happy to listen whenever you feel ready, and I’m happy to give you space when you need it.</p>
+      <p>Whenever you feel down, come to me. If the day feels too heavy, you can tell me what’s on your mind, or we can just sit quietly for a while. You don’t have to pretend you’re okay around me. I’ll do my best to be there for you.</p>
+      <p>I know things take time. Trust, friendship, and all the little memories we make grow slowly. I’m patient with that. I want to keep showing up, learning what makes you smile, and being someone you feel comfortable with.</p>
+      <p>Give me one month and I’d love to spend it finding the things you love, saving up to buy them for you, and making little surprises that make you happy. More than anything, I want to see you smile. I’ll do what I can to bring you joy, in ways that feel right for you.</p>
+      <p>I’m just trying to be your favourite too. I hope that, with time, I can be a friend you can count on, someone who remembers the little things and celebrates the big things with you.</p>
+      <p>On the good days, I hope you laugh until your cheeks hurt. On the hard days, I hope you remember how valued you are. You deserve kindness, peace, happiness, and every beautiful thing life can bring.</p>
+      <p>Thank you for being you. I’m grateful you’re in my life, and I hope this little keepsake reminds you how much you matter to me. Come back to these words any time you need a smile.</p>
+      <p class="signature">With love and gratitude,<br>Your friend, Samad ♡</p>
     </div>
-    <button class="primary" id="celebrate">Send a little love</button>
+    <div class="letter-footer"><span>From Samad, with care ♡</span><button class="primary" id="celebrate">Send a little love</button></div>
+  </dialog>
+  <dialog id="care-dialog" class="letter-dialog care-dialog" aria-labelledby="care-title">
+    <button class="close" aria-label="Close comfort note">×</button>
+    <div class="letter-star">♡</div><div class="eyebrow">A NOTE FROM SAMAD</div>
+    <h2 id="care-title">Take a breath, favourite person.</h2>
+    <div class="letter-body"><p>Whatever today feels like, you’re allowed to take it one moment at a time. If you feel down, come talk to me whenever you’re ready. I’ll listen.</p><p>You matter to me, even on the days when you have very little to say. I hope tomorrow brings you a gentler, brighter moment.</p><p class="signature">I’m here for you.<br>— Samad ♡</p></div>
+    <button class="primary" id="care-love">A little love for you</button>
   </dialog>
   <dialog id="video-dialog" class="video-dialog">
     <button class="close" aria-label="Close video">×</button>

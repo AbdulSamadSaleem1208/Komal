@@ -1,0 +1,32 @@
+.sky{animation:sky-drift 30s ease-in-out infinite alternate}
+.hero-art .orbit-one{animation:orbit-one 16s ease-in-out infinite alternate}
+.hero-art .orbit-two{animation:orbit-two 19s ease-in-out infinite alternate}
+.hero-art .portrait-outline{animation:portrait-breathe 5s ease-in-out infinite}
+.mote{position:absolute;pointer-events:none;color:#e5c4ff;text-shadow:0 0 12px #c67cff;animation:mote-rise var(--duration) ease-in-out infinite;animation-delay:var(--delay);opacity:0}
+.care-card{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:24px;margin-bottom:17px;border:1px solid #8159a0;border-radius:22px;background:radial-gradient(ellipse at 4% 50%,#55306e,#271735 66%);overflow:hidden}
+.care-card h2{font-size:clamp(28px,3vw,40px);margin:5px 0}
+.care-card p{color:var(--muted);line-height:1.5}
+.care-icon{flex:none;width:66px;height:66px;display:grid;place-items:center;border:1px solid #a47bc7;border-radius:50%;font-size:39px;color:#ebc8ff;background:#47275e;box-shadow:0 0 25px #bb76ff44;animation:heart-pulse 2.8s ease-in-out infinite}
+.care-card>div:nth-child(2){flex:1}
+.letter-dialog{width:min(690px,calc(100% - 28px));max-height:88vh;padding:30px 36px}
+.letter-dialog[open]{display:flex;flex-direction:column;animation:dialog-arrive .42s cubic-bezier(.2,.8,.2,1)}
+.letter-dialog .letter-star{animation:twinkle 3s ease-in-out infinite}
+.letter-dialog h2{flex:none}
+.reading-track{height:3px;background:#55396b;border-radius:4px;margin:0 0 15px;overflow:hidden;flex:none}
+.reading-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b77af2,#f3c5f2);transition:width .15s}
+.letter-scroll{overflow-y:auto;overscroll-behavior:contain;padding-right:12px;scrollbar-color:#9268b1 #322041;scrollbar-width:thin;min-height:0}
+.letter-scroll p{margin-bottom:17px}
+.letter-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #76548d;padding-top:15px;margin-top:10px;flex:none}
+.letter-footer span{color:#cbaee2;font-size:14px}
+.care-dialog .reading-track{display:none}
+.care-dialog .letter-body{overflow:auto}
+dialog[open]{animation:dialog-arrive .4s ease-out}
+@keyframes sky-drift{to{background-position:35px -25px}}
+@keyframes orbit-one{from{transform:rotate(-25deg)}to{transform:rotate(-16deg)}}
+@keyframes orbit-two{from{transform:rotate(31deg)}to{transform:rotate(22deg)}}
+@keyframes portrait-breathe{50%{box-shadow:0 0 0 5px #a876d43b,0 18px 55px #11091c75,0 0 32px #bf83ff55}}
+@keyframes heart-pulse{50%{transform:scale(1.07);box-shadow:0 0 34px #bb76ff66}}
+@keyframes mote-rise{0%,100%{opacity:0;transform:translateY(12px) scale(.7)}45%{opacity:.8;transform:translateY(-12px) scale(1)}}
+@keyframes dialog-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.care-card{flex-wrap:wrap;padding:19px;gap:12px}.care-icon{width:44px;height:44px;font-size:27px}.care-card .primary{width:100%}.letter-dialog{padding:24px 21px}.letter-dialog h2{font-size:29px}.letter-footer span{font-size:12px}.letter-footer .primary{font-size:14px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.sky,.hero-art .orbit-one,.hero-art .orbit-two,.hero-art .portrait-outline,.mote,.care-icon,dialog[open]{animation:none!important}}
