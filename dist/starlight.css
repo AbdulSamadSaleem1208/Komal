@@ -1,0 +1,44 @@
+/* Violet light, soft entrances, and interactive stars. */
+.hero-art::after{content:"";position:absolute;inset:5% 1%;z-index:-2;border-radius:50%;background:conic-gradient(from 45deg,transparent,#a76aff30,#e3a5ff29,transparent,#9167fa30,transparent);filter:blur(25px);animation:aurora-turn 22s linear infinite;pointer-events:none}
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy .intro,.hero-actions,.dedication{animation:arrive-soft .8s both}
+.hero-copy h1{animation-delay:.08s}.hero-copy .intro{animation-delay:.16s}.hero-actions{animation-delay:.23s}.dedication{animation-delay:.3s}
+.hero h1 em{background:linear-gradient(110deg,#c596ff 10%,#f4d6ff 42%,#bd8cff 70%,#e7bcff 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:violet-shine 7s ease-in-out infinite}
+.brand-mark{animation:mark-glow 4s ease-in-out infinite}
+.primary{position:relative;overflow:hidden;isolation:isolate}
+.primary::after{content:"";position:absolute;inset:-50% auto -50% -40%;width:28%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:button-glint 6s ease-in-out infinite;pointer-events:none}
+.memory-card{transition:transform .3s ease,border-color .3s,box-shadow .3s}
+.memory-card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 10px 32px #ac6cff32}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#e2c2ff35 50%,transparent 75%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+.memory-card:hover .thumb::after{transform:translateX(120%)}
+.shooting-star{position:absolute;z-index:0;width:105px;height:1px;background:linear-gradient(90deg,transparent,#ead0ff);box-shadow:0 0 8px #ce9bff;transform:rotate(-24deg);pointer-events:none;opacity:0;animation:shoot 9s linear infinite}
+.shooting-star.second{animation-delay:4.5s;animation-duration:12s}
+.wish-panel{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;border:1px solid #785696;border-radius:24px;padding:27px;margin-bottom:18px;background:radial-gradient(ellipse at 85% 40%,#4e2b69,#29183a 65%);overflow:hidden}
+.wish-copy h2{margin:6px 0;font-size:clamp(29px,3vw,43px)}
+.wish-copy p{color:var(--muted);line-height:1.5}
+.wish-message{margin-top:14px;color:#e2bfff;font-family:var(--serif);font-size:19px;font-style:italic;min-height:30px}
+.constellation{position:relative;height:210px;border-radius:17px;border:1px solid #79559a55;background:radial-gradient(1px 1px at 20% 20%,#e3c6ff 90%,transparent),radial-gradient(2px 2px at 60% 70%,#d6aaff 80%,transparent),radial-gradient(1px 1px at 80% 30%,#f4d7ff 85%,transparent),linear-gradient(135deg,#231332,#38204c);background-size:85px 70px,127px 93px,103px 81px,auto}
+.constellation svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.constellation-line{fill:none;stroke:#c394f4;stroke-width:1.3;stroke-dasharray:5 5;opacity:.65;animation:line-travel 14s linear infinite;vector-effect:non-scaling-stroke}
+.wish-star{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:38px;height:38px;border:0;border-radius:50%;background:#57347699;color:#efdcff;font-size:23px;display:grid;place-items:center;text-shadow:0 0 12px #d996ff;box-shadow:0 0 14px #b975ff55;animation:star-glow 3s ease-in-out infinite;animation-delay:calc(var(--i) * -.55s)}
+.wish-star:hover,.wish-star[aria-pressed=true]{background:#8b57bc;color:white;box-shadow:0 0 22px #d59cff}
+.wish-star[aria-pressed=true]{border:1px solid #f0d9ff}
+.wish-message.revealed{animation:arrive-soft .45s both}
+.scroll-pending{opacity:0;transform:translateY(20px)}
+.scroll-shown{animation:arrive-soft .7s both}
+.sparkle-burst{position:fixed;z-index:1000;pointer-events:none;width:0;height:0}
+.sparkle-burst i{position:absolute;font-style:normal;color:#edc9ff;text-shadow:0 0 10px #c88bff;animation:burst-out .85s ease-out forwards}
+@keyframes aurora-turn{to{transform:rotate(360deg)}}
+@keyframes violet-shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes arrive-soft{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mark-glow{50%{box-shadow:0 0 26px #bd83ff70}}
+@keyframes button-glint{0%,65%{left:-40%}90%,100%{left:125%}}
+@keyframes shoot{0%,68%{opacity:0;transform:translate(0,0) rotate(-24deg)}72%{opacity:.85}81%,100%{opacity:0;transform:translate(-180px,80px) rotate(-24deg)}}
+@keyframes line-travel{to{stroke-dashoffset:-100}}
+@keyframes star-glow{50%{filter:brightness(1.3);box-shadow:0 0 23px #bd86ff88}}
+@keyframes burst-out{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
+@media(max-width:700px){.wish-panel{grid-template-columns:1fr;padding:20px;gap:12px}.constellation{height:170px}}
+@media(prefers-reduced-motion:reduce){
+  .hero-art::after,.hero-copy .eyebrow,.hero-copy h1,.hero-copy .intro,.hero-actions,.dedication,.hero h1 em,.brand-mark,.primary::after,.shooting-star,.constellation-line,.wish-star,.wish-message.revealed,.scroll-shown,.sparkle-burst i{animation:none!important}
+  .scroll-pending{opacity:1;transform:none}
+  .shooting-star,.sparkle-burst{display:none}
+}

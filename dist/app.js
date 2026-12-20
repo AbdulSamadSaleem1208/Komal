@@ -64,6 +64,7 @@ document.querySelectorAll('dialog').forEach(dialog => {
   });
 });
 function celebrate() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const layer = document.createElement('div');
   layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100';
   (document.querySelector('dialog[open]') || document.body).append(layer);

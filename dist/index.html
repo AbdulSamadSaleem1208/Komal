@@ -8,6 +8,7 @@
   <title>For Her — A Friendship Keepsake</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="starlight.css">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -56,6 +57,24 @@
       <div class="gallery" id="gallery"></div>
     </section>
     <section class="surprises content-section" id="surprises">
+      <div class="wish-panel" aria-labelledby="wish-title">
+        <div class="wish-copy">
+          <div class="eyebrow"><span class="tiny-star">✦</span> THE WISHING SKY</div>
+          <h2 id="wish-title">A constellation for you</h2>
+          <p>Every star holds a little message from Samad. Touch a star to reveal it.</p>
+          <div class="wish-message" id="wish-message" aria-live="polite">✧ Choose a star in the sky.</div>
+        </div>
+        <div class="constellation" aria-label="Choose a star">
+          <svg viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true">
+            <path class="constellation-line" d="M40 130 L110 48 L191 91 L257 34 L320 119 L191 91"/>
+          </svg>
+          <button class="wish-star" style="--x:11.1%;--y:68.4%;--i:0" data-wish="You are already my favourite person. ♡" aria-label="Reveal star one">✦</button>
+          <button class="wish-star" style="--x:30.6%;--y:25.3%;--i:1" data-wish="Your quiet moments matter to me too. ♡" aria-label="Reveal star two">✦</button>
+          <button class="wish-star" style="--x:53.1%;--y:47.9%;--i:2" data-wish="Whenever you feel down, you can come to me. ♡" aria-label="Reveal star three">✦</button>
+          <button class="wish-star" style="--x:71.4%;--y:17.9%;--i:3" data-wish="Take all the time you need. I’m here. ♡" aria-label="Reveal star four">✦</button>
+          <button class="wish-star" style="--x:88.9%;--y:62.6%;--i:4" data-wish="I hope your days are full of reasons to smile. ♡" aria-label="Reveal star five">✦</button>
+        </div>
+      </div>
       <div class="care-card">
         <div class="care-icon" aria-hidden="true">♡</div>
         <div><div class="eyebrow"><span class="tiny-star">✦</span> ALWAYS HERE</div><h2>For the days you feel down</h2><p>A little note from Samad, whenever you need one.</p></div>
@@ -103,5 +122,6 @@
   </dialog>
   <div id="confetti" aria-hidden="true"></div>
   <script src="app.js"></script>
+  <script src="starlight.js"></script>
 </body>
 </html>
